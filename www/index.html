@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الأستاذ والتلميذ - تعلم الحروف العربية</title>
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --primary: #1d6fd8;
+      --primary-dark: #1554a6;
+      --secondary: #ff9f1c;
+      --success: #2a9d8f;
+      --danger: #e76f51;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #eaf3fc 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(29, 111, 216, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .letter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f0f7ff;
+      border: 2px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .banner-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .big-letter {
+      width: 78px;
+      height: 78px;
+      background: var(--card);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 111, 216, 0.14);
+    }
+
+    .banner-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+
+    .banner-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .speak-btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+    }
+
+    .letter-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .letter-card:hover,
+    .letter-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .letter-char {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .letter-word {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .draw-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .color-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-dot.active {
+      border-color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .btn-clear {
+      background: var(--danger);
+    }
+
+    .btn-guide {
+      background: var(--success);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .guide-watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 12rem;
+      font-weight: 900;
+      color: rgba(29, 111, 216, 0.11);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .game-modes {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-inline-start: auto;
+    }
+
+    .question-box {
+      text-align: center;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-prompt {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .question-clue {
+      font-size: 2.6rem;
+      margin: 6px 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-height: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .guide-watermark {
+        font-size: 8.5rem;
+      }
+      .canvas-wrap {
+        height: 270px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>الأستاذ والتلميذ</h1>
+    <p>رحلة ممتعة لتعلم الحروف العربية والكتابة والألعاب للصغار</p>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="learn">📖 الحروف</button>
+      <button class="tab-btn" data-tab="draw">✏️ اكتب الحرف</button>
+      <button class="tab-btn" data-tab="game">🎮 ألعاب ذكية</button>
+    </div>
+
+    <!-- قسم الحروف -->
+    <section id="learn" class="panel active">
+      <div class="letter-banner">
+        <div class="banner-main">
+          <div id="activeLetter" class="big-letter">أ</div>
+          <div class="banner-info">
+            <h2 id="activeLetterName">حرف الألف</h2>
+            <p id="activeLetterExample">مثال: أَسَد 🦁</p>
+          </div>
+        </div>
+        <button id="speakBtn" class="speak-btn">🔊 استمع للنطق</button>
+      </div>
+      <div id="alphabetGrid" class="alphabet-grid"></div>
+    </section>
+
+    <!-- قسم الكتابة والرسم -->
+    <section id="draw" class="panel">
+      <div class="draw-controls">
+        <div class="color-group">
+          <span>اللون:</span>
+          <button class="color-dot active" data-color="#1d6fd8" style="background:#1d6fd8"></button>
+          <button class="color-dot" data-color="#e76f51" style="background:#e76f51"></button>
+          <button class="color-dot" data-color="#2a9d8f" style="background:#2a9d8f"></button>
+          <button class="color-dot" data-color="#1e293b" style="background:#1e293b"></button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="toggleGuideBtn" class="action-btn btn-guide">إخفاء/إظهار الحرف</button>
+          <button id="clearCanvasBtn" class="action-btn btn-clear">مسح اللوحة</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <div id="guideWatermark" class="guide-watermark">أ</div>
+        <canvas id="drawCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- قسم الألعاب -->
+    <section id="game" class="panel">
+      <div class="game-modes">
+        <button id="modeWhereBtn" class="tab-btn active">أين الحرف؟</button>
+        <button id="modeMatchBtn" class="tab-btn">طابق الصورة بالحرف</button>
+        <div id="scoreBox" class="score-box">⭐ النقاط: 0</div>
+      </div>
+      <div class="question-box">
+        <div id="questionPrompt" class="question-prompt">اختر الحرف الصحيح</div>
+        <div id="questionClue" class="question-clue">أ</div>
+        <button id="repeatAudioBtn" class="speak-btn">🔊 أعد الصوت</button>
+      </div>
+      <div id="optionsGrid" class="options-grid"></div>
+      <div id="feedback" class="feedback"></div>
+    </section>
+  </div>
+
+  <script>
+    const LETTERS = [
+      { char: "أ", name: "الألف", word: "أَسَد", emoji: "🦁" },
+      { char: "ب", name: "الباء", word: "بَطَّة", emoji: "🦆" },
+      { char: "ت", name: "التاء", word: "تُفَّاحَة", emoji: "🍎" },
+      { char: "ث", name: "الثاء", word: "ثَعْلَب", emoji: "🦊" },
+      { char: "ج", name: "الجيم", word: "جَمَل", emoji: "🐪" },
+      { char: "ح", name: "الحاء", word: "حِصَان", emoji: "🐴" },
+      { char: "خ", name: "الخاء", word: "خَرُوف", emoji: "🐑" },
+      { char: "د", name: "الدال", word: "دُبّ", emoji: "🐻" },
+      { char: "ذ", name: "الذال", word: "ذُرَة", emoji: "🌽" },
+      { char: "ر", name: "الراء", word: "رُمَّان", emoji: "🍒" },
+      { char: "ز", name: "الزاي", word: "زَرَافَة", emoji: "🦒" },
+      { char: "س", name: "السين", word: "سَمَكَة", emoji: "🐟" },
+      { char: "ش", name: "الشين", word: "شَمْس", emoji: "☀️" },
+      { char: "ص", name: "الصاد", word: "صَقْر", emoji: "🦅" },
+      { char: "ض", name: "الضاد", word: "ضِفْدَع", emoji: "🐸" },
+      { char: "ط", name: "الطاء", word: "طَائِرَة", emoji: "✈️" },
+      { char: "ظ", name: "الظاء", word: "ظَرْف", emoji: "✉️" },
+      { char: "ع", name: "العين", word: "عَيْن", emoji: "👁️" },
+      { char: "غ", name: "الغين", word: "غَيْمَة", emoji: "☁️" },
+      { char: "ف", name: "الفاء", word: "فِيل", emoji: "🐘" },
+      { char: "ق", name: "القاف", word: "قِطَّة", emoji: "🐱" },
+      { char: "ك", name: "الكاف", word: "كَلْب", emoji: "🐶" },
+      { char: "ل", name: "اللام", word: "لَيْمُون", emoji: "🍋" },
+      { char: "م", name: "الميم", word: "مَوْز", emoji: "🍌" },
+      { char: "ن", name: "النون", word: "نَجْمَة", emoji: "⭐" },
+      { char: "هـ", name: "الهاء", word: "هِلال", emoji: "🌙" },
+      { char: "و", name: "الواو", word: "وَرْدَة", emoji: "🌹" },
+      { char: "ي", name: "الياء", word: "يَد", emoji: "✋" }
+    ];
+
+    let currentLetter = LETTERS[0];
+    let currentColor = "#1d6fd8";
+    let gameMode = "where";
+    let currentQuestion = null;
+    let score = 0;
+
+    function speakArabic(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ar-SA";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // التبويبات
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.tab);
+        target.classList.add("active");
+        if (btn.dataset.tab === "draw") resizeCanvas();
+        if (btn.dataset.tab === "game") generateQuestion();
+      });
+    });
+
+    // شبكة الحروف
+    const gridEl = document.getElementById("alphabetGrid");
+    const activeLetterEl = document.getElementById("activeLetter");
+    const activeNameEl = document.getElementById("activeLetterName");
+    const activeExampleEl = document.getElementById("activeLetterExample");
+    const guideWatermarkEl = document.getElementById("guideWatermark");
+
+    function renderAlphabet() {
+      gridEl.innerHTML = "";
+      LETTERS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "letter-card" + (idx === 0 ? " selected" : "");
+        card.innerHTML = `<div class="letter-char">${item.char}</div><div class="letter-word">${item.emoji} ${item.word}</div>`;
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".letter-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectLetter(item);
+          speakArabic(`${item.name}. ${item.word}`);
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function selectLetter(item) {
+      currentLetter = item;
+      activeLetterEl.textContent = item.char;
+      activeNameEl.textContent = `حرف ${item.name}`;
+      activeExampleEl.textContent = `مثال: ${item.word} ${item.emoji}`;
+      guideWatermarkEl.textContent = item.char;
+    }
+
+    document.getElementById("speakBtn").addEventListener("click", () => {
+      speakArabic(`${currentLetter.name}. ${currentLetter.word}`);
+    });
+
+    // لوحة الكتابة
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const temp = ctx.getImageData(0, 0, canvas.width || 1, canvas.height || 1);
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = currentColor;
+      try {
+        ctx.putImageData(temp, 0, 0);
+      } catch (e) {}
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      const pos = getPos(e);
+      ctx.strokeStyle = currentColor;
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      drawing = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener("pointerdown", startDraw);
+    canvas.addEventListener("pointermove", moveDraw);
+    window.addEventListener("pointerup", endDraw);
+
+    document.querySelectorAll(".color-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        document.querySelectorAll(".color-dot").forEach((d) => d.classList.remove("active"));
+        dot.classList.add("active");
+        currentColor = dot.dataset.color;
+      });
+    });
+
+    document.getElementById("clearCanvasBtn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    document.getElementById("toggleGuideBtn").addEventListener("click", () => {
+      guideWatermarkEl.style.display = guideWatermarkEl.style.display === "none" ? "grid" : "none";
+    });
+
+    // الألعاب
+    const promptEl = document.getElementById("questionPrompt");
+    const clueEl = document.getElementById("questionClue");
+    const optionsEl = document.getElementById("optionsGrid");
+    const feedbackEl = document.getElementById("feedback");
+    const scoreBoxEl = document.getElementById("scoreBox");
+
+    document.getElementById("modeWhereBtn").addEventListener("click", () => {
+      gameMode = "where";
+      document.getElementById("modeWhereBtn").classList.add("active");
+      document.getElementById("modeMatchBtn").classList.remove("active");
+      generateQuestion();
+    });
+
+    document.getElementById("modeMatchBtn").addEventListener("click", () => {
+      gameMode = "match";
+      document.getElementById("modeMatchBtn").classList.add("active");
+      document.getElementById("modeWhereBtn").classList.remove("active");
+      generateQuestion();
+    });
+
+    document.getElementById("repeatAudioBtn").addEventListener("click", () => {
+      if (!currentQuestion) return;
+      if (gameMode === "where") {
+        speakArabic(`أين حرف ${currentQuestion.target.name}؟`);
+      } else {
+        speakArabic(`ما حرف كلمة ${currentQuestion.target.word}؟`);
+      }
+    });
+
+    function generateQuestion() {
+      feedbackEl.textContent = "";
+      optionsEl.innerHTML = "";
+      const shuffled = [...LETTERS].sort(() => Math.random() - 0.5);
+      const choices = shuffled.slice(0, 4);
+      const target = choices[Math.floor(Math.random() * choices.length)];
+      currentQuestion = { target, choices };
+
+      if (gameMode === "where") {
+        promptEl.textContent = `أين حرف ${target.name}؟`;
+        clueEl.textContent = "🔊";
+        speakArabic(`أين حرف ${target.name}؟`);
+      } else {
+        promptEl.textContent = `اختر الحرف الأول لكلمة: ${target.word}`;
+        clueEl.textContent = target.emoji;
+        speakArabic(`ما حرف ${target.word}؟`);
+      }
+
+      choices.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt.char;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".option-btn").forEach((b) => (b.disabled = true));
+          if (opt.char === target.char) {
+            btn.classList.add("correct");
+            score += 10;
+            scoreBoxEl.textContent = `⭐ النقاط: ${score}`;
+            feedbackEl.style.color = "#166534";
+            feedbackEl.textContent = `أحسنت! هذا حرف ${target.name} (${target.word})`;
+            speakArabic("أحسنت يا بطل");
+          } else {
+            btn.classList.add("wrong");
+            feedbackEl.style.color = "#991b1b";
+            feedbackEl.textContent = `محاولة جيدة! الإجابة الصحيحة هي: ${target.char}`;
+            speakArabic(`الحرف الصحيح هو ${target.name}`);
+          }
+          setTimeout(generateQuestion, 1500);
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    renderAlphabet();
+    resizeCanvas();
+    generateQuestion();
+  </script>
+</body>
+</html>
