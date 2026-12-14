@@ -1,0 +1,6 @@
+{
+  "appId": "com.ostaz.tilmeeth",
+  "appName": "الأستاذ والتلميذ",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
